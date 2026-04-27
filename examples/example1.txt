@@ -1,0 +1,2 @@
+Bu klasik bir Caesar sifresi ornegidir.
+Lise yillarinda kriptografiye merak sardim ve ilk arac olarak bunu yazdim. Romalilar bu sifreyi 2000 yil once kullanmis, Julius Caesar adina atfedilmis.

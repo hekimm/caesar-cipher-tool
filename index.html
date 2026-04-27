@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar Şifresi - Encode/Decode/Brute Force</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Caesar Şifresi</h1>
+            <p class="subtitle">Klasik kaydırma şifrelemesi - encode, decode ve brute force</p>
+        </header>
+
+        <!-- Tab butonları -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('encode')">Şifrele</button>
+            <button class="tab-btn" onclick="switchTab('decode')">Çöz</button>
+            <button class="tab-btn" onclick="switchTab('brute')">Brute Force</button>
+        </div>
+
+        <!-- Şifrele Tab -->
+        <div id="encode-tab" class="tab-content active">
+            <div class="input-group">
+                <label>Düz metin:</label>
+                <textarea id="encode-input" rows="4" placeholder="Şifrelenecek metni buraya girin..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Shift (0-25):</label>
+                <input type="number" id="encode-shift" min="0" max="25" value="3">
+            </div>
+            <button class="action-btn" onclick="encryptText()">Şifrele</button>
+            <div id="encode-result" class="result-area" style="display: none;">
+                <div class="result-header">
+                    <span>Şifrelenmiş metin:</span>
+                    <button class="copy-btn" onclick="copyResult('encode-output')">Kopyala</button>
+                </div>
+                <pre id="encode-output"></pre>
+                <span id="encode-copy-msg" class="copy-message"></span>
+            </div>
+        </div>
+
+        <!-- Çöz Tab -->
+        <div id="decode-tab" class="tab-content">
+            <div class="input-group">
+                <label>Şifreli metin:</label>
+                <textarea id="decode-input" rows="4" placeholder="Çözülecek şifreli metni buraya girin..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Shift (0-25):</label>
+                <input type="number" id="decode-shift" min="0" max="25" value="3">
+            </div>
+            <button class="action-btn" onclick="decryptText()">Çöz</button>
+            <div id="decode-result" class="result-area" style="display: none;">
+                <div class="result-header">
+                    <span>Çözülmüş metin:</span>
+                    <button class="copy-btn" onclick="copyResult('decode-output')">Kopyala</button>
+                </div>
+                <pre id="decode-output"></pre>
+                <span id="decode-copy-msg" class="copy-message"></span>
+            </div>
+        </div>
+
+        <!-- Brute Force Tab -->
+        <div id="brute-tab" class="tab-content">
+            <div class="input-group">
+                <label>Şifreli metin:</label>
+                <textarea id="brute-input" rows="4" placeholder="Kırılacak şifreli metni buraya girin..."></textarea>
+            </div>
+            <button class="action-btn" onclick="bruteForce()">Tüm Olasılıkları Dene</button>
+            <div id="brute-result" class="result-area" style="display: none;">
+                <div class="result-header">
+                    <span>Tüm olasılıklar (hangisi anlamlı?):</span>
+                </div>
+                <pre id="brute-output"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
